@@ -107,7 +107,6 @@ input,select,textarea{font-size:16px}
 <div class="tiles"><div><div class="mut">Entradas</div><b class="in" id="te">—</b></div><div><div class="mut">Despesas</div><b class="out" id="ts">—</b></div><div><div class="mut">Já pago</div><b id="pg">—</b></div><div><div class="mut">Falta pagar</div><b id="fp">—</b></div></div>
 <details id="confbox"><summary>Conferir com o banco</summary><label class="mut" for="banco">Quanto tem no banco agora?</label><input id="banco" inputmode="decimal" placeholder="Ex.: 1.250,00"><div id="dif" role="status" style="margin-top:6px;font-size:14px"></div></details>
 </section>
-<section class="card" id="lembra" hidden><b>Guarde uma cópia dos seus dados</b><div class="mut" id="lembratxt"></div><div class="row" style="margin-top:8px"><button type="button" class="pri" id="lembraok" style="flex:1">Fazer backup</button><button type="button" id="lembradepois">Agora não</button></div></section>
 <div class="card" id="faturas" hidden></div>
 <div class="card" id="cats" hidden></div>
 <button type="button" id="selbtn" hidden>Selecionar para excluir</button>
@@ -142,7 +141,7 @@ input,select,textarea{font-size:16px}
 <div class="row" id="npbox" style="margin-top:8px" hidden><input id="npnome" placeholder="Nome da pessoa" aria-label="Nome do perfil" maxlength="30"><button type="button" class="pri" id="npok">Criar</button></div></section>
 <section class="card"><b>Exibição</b><label class="row" style="margin-top:8px;min-height:44px"><input type="checkbox" id="dias" style="width:24px;min-height:24px;flex:none">Organizar o mês por dia</label>
 <div class="row" id="inirow" hidden><label for="ini" style="flex:1">Meu mês começa no dia</label><input id="ini" type="number" min="1" max="31" inputmode="numeric" style="width:80px"></div></section>
-<section class="card" id="bkbox"><b>Backup</b><div class="mut">Guarde uma cópia dos seus lançamentos. Com ela dá para trazer tudo de volta.</div><div class="row" style="margin-top:8px"><button type="button" class="pri" id="exporta" style="flex:1">Exportar</button><button type="button" id="importa" style="flex:1">Importar</button></div><div class="mut" id="bkmsg" role="status" style="margin-top:6px"></div><div class="mut">Versão 9</div><input type="file" id="arquivo" accept=".json,application/json" hidden></section>
+<section class="card" id="bkbox"><b>Backup</b><div class="mut">Guarde uma cópia dos seus dados. Se algo for apagado, o backup traz tudo de volta.</div><div class="row" style="margin-top:8px"><button type="button" class="pri" id="exporta" style="flex:1">Exportar</button><button type="button" id="importa" style="flex:1">Importar</button></div><div class="mut" id="bkmsg" role="status" style="margin-top:6px"></div><div class="mut">Versão 10</div><input type="file" id="arquivo" accept=".json,application/json" hidden></section>
 <!--mais-->
 </div>
 </main>
@@ -678,14 +677,13 @@ const guarda=()=>{conf.inicio=+$('ini').value||1;conf.dias=$('dias').checked;ren
 $('dias').onchange=guarda;
 $('del').onclick=()=>excluir([editando]);
 // backup: o arquivo é o mesmo nas três versões (Claude, iPhone e Android)
-const LOCAL=!!window.MEUMES_LOCAL,DIA=864e5;let baixar=null;
+const LOCAL=!!window.MEUMES_LOCAL;let baixar=null;
 const diaBR=t=>new Date(t).toLocaleDateString('pt-BR');
 const podeExportar=()=>!!(window.AndroidApp||LOCAL||baixar);
-function lembrete(){const bk=conf.bk||{},agora_=Date.now();
+function lembrete(){const bk=conf.bk||{};
   $('bkmsg').textContent=bk.feito?'Último backup: '+diaBR(bk.feito)+'.':'Você ainda não fez backup.';
   $('exporta').hidden=!podeExportar();
-  $('lembra').hidden=!(podeExportar()&&pronto&&(!cfg||cfgOk)&&itens.length&&!sel&&(!bk.feito||agora_-Date.parse(bk.feito)>7*DIA)&&!(bk.adiar&&agora_<Date.parse(bk.adiar)));
-  $('lembratxt').textContent=bk.feito?'O último backup foi em '+diaBR(bk.feito)+'.':'Se algo for apagado, o backup traz tudo de volta.'}
+}
 function backupFeito(){conf.bk={feito:new Date().toISOString()};salvaCfg();lembrete()}
 window.backupSalvo=backupFeito;
 async function exporta(){
@@ -709,8 +707,7 @@ async function junta(d){const l=Object.entries(d.lanc),c=d.config||{};
     conf={...conf,perfis:perfis_,cartoes:[...new Set([...conf.cartoes,...(c.cartoes||[])])],extras:[...new Set([...(conf.extras||[]),...(c.extras||[])])],invest:[...new Set([...(conf.invest||[]),...(c.invest||[])])],rec:{...(c.rec||{}),...(conf.rec||{})}};
     salvaCfg();perfis();render();brinde(l.length+' lançamentos importados.')}
   catch(e){render();brinde('A importação parou no meio. Tente importar de novo.')}}
-$('exporta').onclick=$('lembraok').onclick=exporta;
-$('lembradepois').onclick=()=>{conf.bk={...(conf.bk||{}),adiar:new Date(Date.now()+3*DIA).toISOString()};salvaCfg();lembrete()};
+$('exporta').onclick=exporta;
 $('importa').onclick=()=>$('arquivo').click();
 if($('comeca'))$('comeca').onclick=()=>$('arquivo').click();
 $('arquivo').onchange=async()=>{const f=$('arquivo').files[0];if(!f)return;
