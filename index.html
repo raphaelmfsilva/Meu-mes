@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>Meu mês: entradas e saídas</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icone-180.png">
@@ -45,6 +45,7 @@ button:disabled{opacity:.35}
 button.seta{flex:none;min-width:48px;font-size:22px;line-height:1}
 *{touch-action:manipulation}
 button,label{-webkit-user-select:none;user-select:none}
+input,select,textarea{font-size:16px}
 </style>
 </head>
 <body>
@@ -102,7 +103,7 @@ button,label{-webkit-user-select:none;user-select:none}
 
 
 <button id="zerar" class="out" style="margin-top:12px;width:100%" hidden>Limpar o mês</button>
-<section class="card" id="bkbox"><b>Backup</b><div class="mut">Seus dados ficam só neste aparelho. Guarde uma cópia de vez em quando.</div><div class="row" style="margin-top:8px"><button type="button" id="exporta" style="flex:1">Exportar</button><button type="button" id="importa" style="flex:1">Importar</button></div><div class="mut" id="bkmsg" role="status" style="margin-top:6px"></div><input type="file" id="arquivo" accept=".json,application/json" hidden></section>
+<section class="card" id="bkbox"><b>Backup</b><div class="mut">Seus dados ficam só neste aparelho. Guarde uma cópia de vez em quando.</div><div class="row" style="margin-top:8px"><button type="button" id="exporta" style="flex:1">Exportar</button><button type="button" id="importa" style="flex:1">Importar</button></div><div class="mut" id="bkmsg" role="status" style="margin-top:6px"></div><div class="mut">Versão 3</div><input type="file" id="arquivo" accept=".json,application/json" hidden></section>
 </div>
 <div id="abaGraf" hidden>
 <div class="row" style="margin-top:8px"><button type="button" class="seta" id="gant" aria-label="Período anterior">‹</button><input type="month" id="gmes" aria-label="Mês" min="2027-01" style="flex:1"><b id="gper" style="flex:1;text-align:center" hidden></b><button type="button" class="seta" id="gdep" aria-label="Próximo período">›</button></div>
