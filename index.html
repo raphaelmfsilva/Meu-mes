@@ -43,6 +43,8 @@ details.bx>summary{list-style:none;cursor:pointer;min-height:44px}details.bx>sum
 button:disabled{opacity:.35}
 #fab{position:fixed;right:max(16px,calc(50% - 224px));bottom:calc(16px + env(safe-area-inset-bottom));z-index:5;min-height:52px;padding:12px 20px;border-radius:26px;font-weight:700;box-shadow:0 4px 16px rgba(0,0,0,.35)}body:has(input:not([type=checkbox]):focus) #fab{display:none}
 button.seta{flex:none;min-width:48px;font-size:22px;line-height:1}
+*{touch-action:manipulation}
+button,label{-webkit-user-select:none;user-select:none}
 </style>
 </head>
 <body>
