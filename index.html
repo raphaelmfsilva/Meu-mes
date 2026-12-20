@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="icone-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="meumes-v" content="18">
+<meta name="meumes-v" content="19">
 <meta name="apple-mobile-web-app-title" content="Meu mês">
 <meta name="theme-color" content="#f4f5f3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111512" media="(prefers-color-scheme: dark)">
@@ -190,7 +190,7 @@ input,select,textarea{font-size:16px}
 <div class="out" id="catmsg" role="status"></div></details>
 <section class="card"><b>Exibição</b><label class="row" style="margin-top:8px;min-height:44px"><span style="flex:1">Meu controle começa em</span><input type="month" id="desde" style="width:auto;flex:none"></label><div class="out" id="desdemsg" role="status"></div><label class="row" style="margin-top:8px;min-height:44px"><input type="checkbox" id="dias" style="width:24px;min-height:24px;flex:none">Organizar o mês por dia</label>
 <div class="row" id="inirow" hidden><label for="ini" style="flex:1">Meu mês começa no dia</label><input id="ini" type="number" min="1" max="31" inputmode="numeric" style="width:80px"></div></section>
-<section class="card" id="bkbox"><b>Backup</b><div class="mut">Guarde uma cópia dos seus dados. Se algo for apagado, o backup traz tudo de volta.</div><div class="row" style="margin-top:8px"><button type="button" class="pri" id="exporta" style="flex:1">Exportar</button><button type="button" id="importa" style="flex:1">Importar</button></div><div class="mut" id="bkmsg" role="status" style="margin-top:6px"></div><div class="mut">Versão 18</div><input type="file" id="arquivo" accept=".json,application/json" hidden></section>
+<section class="card" id="bkbox"><b>Backup</b><div class="mut">Guarde uma cópia dos seus dados. Se algo for apagado, o backup traz tudo de volta.</div><div class="row" style="margin-top:8px"><button type="button" class="pri" id="exporta" style="flex:1">Exportar</button><button type="button" id="importa" style="flex:1">Importar</button></div><div class="mut" id="bkmsg" role="status" style="margin-top:6px"></div><div class="mut">Versão 19</div><input type="file" id="arquivo" accept=".json,application/json" hidden></section>
 <!--mais-->
 </div>
 </main>
@@ -205,7 +205,7 @@ input,select,textarea{font-size:16px}
 <div id="confirma" hidden><div role="dialog" aria-modal="true" aria-labelledby="ctit"><b id="ctit"></b><div id="ctxt" class="mut"></div><div id="caviso" class="out"></div><button type="button" id="c1"></button><button type="button" id="c2"></button><button type="button" id="c0">Cancelar</button></div></div>
 <div id="pag" hidden><div role="dialog" aria-modal="true" aria-labelledby="pagtit"><b id="pagtit">Trocar forma de pagamento</b><div class="mut" id="pagtxt"></div><div class="seg" id="pagops"></div><label class="row" id="pagproxlab" style="min-height:44px"><input type="checkbox" id="pagprox" style="width:24px;min-height:24px;flex:none" checked>Vale para os meses seguintes</label><button type="button" class="pri" id="pagok">Trocar</button><button type="button" id="pagnao">Cancelar</button></div></div>
 <div id="toast" role="status" hidden></div>
-<div id="cobr" hidden><div class="bq-topo"><b id="cbtit" style="flex:1;align-self:center;overflow-wrap:anywhere"></b><button type="button" id="cbfecha" aria-label="Fechar cobrança">✕</button></div><div id="cbcorpo"></div></div>
+<div id="cobr" hidden><div class="bq-topo"><b id="cbtit" style="flex:1;align-self:center;overflow-wrap:anywhere"></b><button type="button" id="cbfecha" aria-label="Fechar resumo">✕</button></div><div id="cbcorpo"></div></div>
 <div id="busq" hidden><div class="bq-topo"><input id="bq" type="search" placeholder="Buscar: nome, valor, cartão, pessoa…" aria-label="Buscar lançamento" autocomplete="off" enterkeyhint="search"><button type="button" id="bqfecha" aria-label="Fechar busca">✕</button></div><div id="bqres" role="region" aria-live="polite"></div></div>
 <div id="folha" hidden>
 <form id="f">
@@ -622,7 +622,7 @@ function entradasComPessoas(ent,box,qtd){
     const falta=x.filter(i=>!i.pago),d=caixa('p:'+q,q,x,'in',[x.length?qtd(x.length)+' · '+(falta.length?'falta '+brl(somar(falta)):'tudo recebido'):'Nada neste mês']);
     x.forEach(i=>d.append(linhaItem(i,true)));
     if(!sel){const f=el('div','row');f.style.marginTop='8px';const b=el('button','','+ Entrada de '+q);b.type='button';b.onclick=()=>entradaDe(q);
-      const c=el('button','','Cobrar '+q);c.type='button';c.onclick=()=>abreCobranca(q);f.append(b,c);d.append(f)}
+      const c=el('button','','Resumo do mês');c.setAttribute('aria-label','Resumo do mês de '+q);c.type='button';c.onclick=()=>abreCobranca(q);f.append(b,c);d.append(f)}
     box.append(d)}
   return true}
 function caixas(l,box){
@@ -1061,12 +1061,10 @@ function listaCobranca(p,m){const q=norm(p);
   return[...doMes(m).filter(i=>norm(pessoaDe(i))===q),...doMes(proxMes(m)).filter(i=>i.de===m&&norm(pessoaDe(i))===q)].sort((a,b)=>b.cent-a.cent)}
 const estadoCob=(i,m)=>i.mes!==m?'prox':i.pago?'rec':'mes';
 const nomeCob=i=>rotuloEnt(i)+(i.total?' ('+((i.parc||0)>=i.total&&!i.somou?'quitada':'parcela '+((i.parc||0)+(i.somou?0:1))+' de '+i.total)+')':'');
-function textoCobranca(p,m,lista){const ok=lista.filter(i=>estadoCob(i,m)==='rec'),falta=lista.filter(i=>estadoCob(i,m)==='mes'),prox=lista.filter(i=>estadoCob(i,m)==='prox'),L=[];
-  if(!falta.length&&!prox.length){L.push('Oi '+p+'! Tudo certo com '+rot(m)+(ok.length?': recebi '+brl(somar(ok))+'. Obrigado!':'.'));return L.join('\n')}
-  L.push('Oi '+p+'! Resumo de '+rot(m)+':');
-  if(falta.length){L.push('','Falta pagar:');falta.forEach(i=>L.push('• '+nomeCob(i)+' — '+brl(i.cent)));L.push('Total: '+brl(somar(falta)))}
-  if(prox.length){L.push('','Fica para '+rot(proxMes(m))+':');prox.forEach(i=>L.push('• '+nomeCob(i)+' — '+brl(i.cent)))}
-  if(ok.length)L.push('','Já recebido: '+brl(somar(ok)));
+function textoCobranca(p,m,lista){const mes=lista.filter(i=>estadoCob(i,m)!=='prox'),ok=mes.filter(i=>i.pago),aberto=mes.filter(i=>!i.pago),prox=lista.filter(i=>estadoCob(i,m)==='prox'),L=[p+' — resumo de '+rot(m)];
+  if(mes.length){L.push('');mes.forEach(i=>L.push('• '+nomeCob(i)+': '+brl(i.cent)+(i.pago?' (pago)':'')));L.push('','Total do mês: '+brl(somar(mes)));
+    if(!aberto.length)L.push('Tudo pago.');else if(ok.length)L.push('Pago: '+brl(somar(ok)),'Em aberto: '+brl(somar(aberto)))}
+  if(prox.length){L.push('','Para '+rot(proxMes(m))+':');prox.forEach(i=>L.push('• '+nomeCob(i)+': '+brl(i.cent)))}
   return L.join('\n')}
 function abreCobranca(p){cobrando=p;$('cobr').hidden=false;document.body.classList.add('lancando');$('cbimg')&&$('cbimg').remove();cobranca();$('cobr').scrollTop=0}
 function fechaCobranca(){if($('cobr').hidden)return;$('cobr').hidden=true;cobrando='';document.body.classList.remove('lancando')}
@@ -1075,7 +1073,7 @@ async function mudaCob(i,m,novo){
   if(novo==='mes'){if(i.mes!==m){const{de,...r}=i;await gravar({...r,mes:m,pago:false})}else if(i.pago)await gravar(comPago(i,false));return}
   if(novo==='prox'){if(i.pago)i=comPago(i,false);await gravar({...i,mes:proxMes(m),de:m,pago:false})}}
 function cobranca(){const p=cobrando,m=$('mes').value;if(!p)return;const lista=listaCobranca(p,m),c=$('cbcorpo'),antes=$('cbtexto')&&$('cbtexto').value,editado=$('cbtexto')&&$('cbtexto').dataset.edit==='1';
-  $('cbtit').textContent='Cobrar '+p+' · '+rot(m);c.replaceChildren();
+  $('cbtit').textContent=p+' · '+rot(m);c.replaceChildren();
   const rec=lista.filter(i=>estadoCob(i,m)==='rec'),falta=lista.filter(i=>estadoCob(i,m)==='mes'),prox=lista.filter(i=>estadoCob(i,m)==='prox');
   if(!lista.length){c.append(el('div','mut','Nada de '+p+' neste mês.'));return}
   c.append(el('div','big '+(falta.length?'out':'in'),falta.length?brl(somar(falta)):'Tudo recebido'),
@@ -1088,8 +1086,8 @@ function cobranca(){const p=cobrando,m=$('mes').value;if(!p)return;const lista=l
     const op=[['rec','Recebido'],['mes','Neste mês']];if(podeAdiar(i)||e==='prox')op.push(['prox','Próximo mês']);
     for(const[k,n]of op){const b=el('button','',n);b.type='button';b.setAttribute('aria-pressed',e===k);b.onclick=()=>{if(e!==k)mudaCob(i,m,k)};ch.append(b)}
     w.append(ch);c.append(w)}
-  const tx=el('textarea');tx.id='cbtexto';tx.setAttribute('aria-label','Mensagem para '+p);tx.value=editado&&antes?antes:textoCobranca(p,m,lista);tx.dataset.edit=editado?'1':'0';tx.oninput=()=>{tx.dataset.edit='1'};
-  const h=el('b','','Mensagem');h.style.cssText='display:block;margin:16px 0 6px';c.append(h,tx);
+  const tx=el('textarea');tx.id='cbtexto';tx.setAttribute('aria-label','Resumo para '+p);tx.value=editado&&antes?antes:textoCobranca(p,m,lista);tx.dataset.edit=editado?'1':'0';tx.oninput=()=>{tx.dataset.edit='1'};
+  const h=el('b','','Mensagem para '+p);h.style.cssText='display:block;margin:16px 0 6px';c.append(h,tx);
   const sh=el('button','pri');sh.type='button';sh.id='cbshare';sh.setAttribute('aria-expanded','false');sh.style.cssText='width:100%;margin-top:8px;display:flex;align-items:center;justify-content:center;gap:8px';
   sh.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>';sh.append('Compartilhar');
   const op=el('div','escolha');op.hidden=true;op.setAttribute('role','group');op.setAttribute('aria-label','Como compartilhar');
@@ -1103,32 +1101,32 @@ async function enviaTexto(){const t=$('cbtexto').value;
   try{if(navigator.share){await navigator.share({text:t});return}}catch(e){if(e&&e.name==='AbortError')return}
   copiaTexto(t)}
 function imagemCobranca(p,m,lista){return new Promise(res=>{
-  const ok=lista.filter(i=>estadoCob(i,m)==='rec'),falta=lista.filter(i=>estadoCob(i,m)==='mes'),prox=lista.filter(i=>estadoCob(i,m)==='prox');
-  const W=720,S=2,lin=[];
-  lin.push(['t','Cobrança de '+p],['s',rot(m)]);
-  if(falta.length){lin.push(['h','Falta pagar']);falta.forEach(i=>lin.push(['i',nomeCob(i),brl(i.cent)]));lin.push(['T','Total',brl(somar(falta))])}
-  else lin.push(['h','Tudo recebido neste mês']);
-  if(prox.length){lin.push(['h','Fica para '+rot(proxMes(m))]);prox.forEach(i=>lin.push(['i',nomeCob(i),brl(i.cent)]))}
-  if(ok.length){lin.push(['h','Já recebido']);ok.forEach(i=>lin.push(['r',nomeCob(i),brl(i.cent)]))}
-  const alt={t:56,s:34,h:50,i:40,T:56,r:40},H=lin.reduce((t,l)=>t+alt[l[0]],0)+40,cv=document.createElement('canvas');cv.width=W*S;cv.height=H*S;
+  const mes=lista.filter(i=>estadoCob(i,m)!=='prox'),ok=mes.filter(i=>i.pago),aberto=mes.filter(i=>!i.pago),prox=lista.filter(i=>estadoCob(i,m)==='prox');
+  const W=720,S=2,lin=[['t','Resumo de '+rot(m)],['s',p]];
+  if(mes.length){lin.push(['h','No mês']);mes.forEach(i=>lin.push([i.pago?'r':'i',(i.pago?'✓ ':'')+nomeCob(i),brl(i.cent)]));
+    lin.push(['T','Total do mês',brl(somar(mes))]);
+    if(!aberto.length)lin.push(['n','Tudo pago','']);else if(ok.length)lin.push(['n','Pago',brl(somar(ok))],['n','Em aberto',brl(somar(aberto))])}
+  if(prox.length){lin.push(['h','Para '+rot(proxMes(m))]);prox.forEach(i=>lin.push(['i',nomeCob(i),brl(i.cent)]))}
+  const alt={t:56,s:34,h:50,i:40,T:56,r:40,n:34},H=lin.reduce((t,l)=>t+alt[l[0]],0)+40,cv=document.createElement('canvas');cv.width=W*S;cv.height=H*S;
   const x=cv.getContext('2d');x.scale(S,S);x.fillStyle='#fff';x.fillRect(0,0,W,H);x.textBaseline='alphabetic';
   const F='-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif';let y=20;
   const corta=(t,max)=>{while(x.measureText(t).width>max&&t.length>3)t=t.slice(0,-2);return t};
+  const par=(a,b,f,cor,dy)=>{x.font=f;x.fillStyle=cor;const vw=x.measureText(b).width,nm=corta(a,W-60-vw-24);x.fillText(nm,30,dy);x.textAlign='right';x.fillText(b,W-30,dy);x.textAlign='left'};
   for(const[k,a,b]of lin){y+=alt[k];const base=y-14;
     if(k==='t'){x.font='700 30px '+F;x.fillStyle='#17201b';x.fillText(corta(a,W-60),30,base)}
-    else if(k==='s'){x.font='400 20px '+F;x.fillStyle='#5f6b64';x.fillText(a,30,base+4)}
+    else if(k==='s'){x.font='400 20px '+F;x.fillStyle='#5f6b64';x.fillText(corta(a,W-60),30,base+4)}
     else if(k==='h'){x.font='700 20px '+F;x.fillStyle='#5f6b64';x.fillText(a,30,base+6);x.strokeStyle='#dde2de';x.beginPath();x.moveTo(30,base+16);x.lineTo(W-30,base+16);x.stroke()}
-    else if(k==='T'){x.font='700 28px '+F;x.fillStyle='#17201b';x.fillText(a,30,base+6);x.textAlign='right';x.fillStyle='#b3362b';x.fillText(b,W-30,base+6);x.textAlign='left'}
-    else{x.font='400 22px '+F;x.fillStyle=k==='r'?'#5f6b64':'#17201b';const vw=x.measureText(b).width,nm=corta(a,W-60-vw-24);x.fillText(nm,30,base+4);x.textAlign='right';x.fillText(b,W-30,base+4);x.textAlign='left';
-      if(k==='r'){const w=x.measureText(nm).width;x.strokeStyle='#5f6b64';x.beginPath();x.moveTo(30,base-4);x.lineTo(30+w,base-4);x.stroke()}}}
+    else if(k==='T'){x.strokeStyle='#dde2de';x.beginPath();x.moveTo(30,base-30);x.lineTo(W-30,base-30);x.stroke();par(a,b,'700 26px '+F,'#17201b',base+6)}
+    else if(k==='n')par(a,b,'400 20px '+F,'#5f6b64',base+2);
+    else par(a,b,'400 22px '+F,k==='r'?'#5f6b64':'#17201b',base+4)}
   cv.toBlob(b=>res(b),'image/png')})}
 const blobB64=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(String(f.result).split(',')[1]);f.readAsDataURL(b)});
-async function enviaImagem(){const p=cobrando,m=$('mes').value,blob=await imagemCobranca(p,m,listaCobranca(p,m)),nome='cobranca-'+norm(p).replace(/\s+/g,'-')+'-'+m+'.png';
+async function enviaImagem(){const p=cobrando,m=$('mes').value,blob=await imagemCobranca(p,m,listaCobranca(p,m)),nome='resumo-'+norm(p).replace(/\s+/g,'-')+'-'+m+'.png';
   if(window.AndroidApp&&AndroidApp.salvarImagem){AndroidApp.salvarImagem(nome,await blobB64(blob));return}
   const arq=new File([blob],nome,{type:'image/png'});
   try{if(navigator.canShare&&navigator.canShare({files:[arq]})){await navigator.share({files:[arq]});return}}catch(e){if(e&&e.name==='AbortError')return}
   const url=URL.createObjectURL(blob);
-  let im=$('cbimg');if(!im){im=el('img');im.id='cbimg';im.alt='Cobrança de '+p;$('cbcorpo').append(im)}im.src=url;im.scrollIntoView();brinde('Segure a imagem para salvar ou compartilhar.')}
+  let im=$('cbimg');if(!im){im=el('img');im.id='cbimg';im.alt='Resumo de '+p;$('cbcorpo').append(im)}im.src=url;im.scrollIntoView();brinde('Segure a imagem para salvar ou compartilhar.')}
 $('cbfecha').onclick=fechaCobranca;
 // backup: o arquivo é o mesmo nas três versões (Claude, iPhone e Android)
 const LOCAL=!!window.MEUMES_LOCAL;let baixar=null;
