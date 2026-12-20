@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="icone-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="meumes-v" content="19">
+<meta name="meumes-v" content="20">
 <meta name="apple-mobile-web-app-title" content="Meu mês">
 <meta name="theme-color" content="#f4f5f3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111512" media="(prefers-color-scheme: dark)">
@@ -190,7 +190,7 @@ input,select,textarea{font-size:16px}
 <div class="out" id="catmsg" role="status"></div></details>
 <section class="card"><b>Exibição</b><label class="row" style="margin-top:8px;min-height:44px"><span style="flex:1">Meu controle começa em</span><input type="month" id="desde" style="width:auto;flex:none"></label><div class="out" id="desdemsg" role="status"></div><label class="row" style="margin-top:8px;min-height:44px"><input type="checkbox" id="dias" style="width:24px;min-height:24px;flex:none">Organizar o mês por dia</label>
 <div class="row" id="inirow" hidden><label for="ini" style="flex:1">Meu mês começa no dia</label><input id="ini" type="number" min="1" max="31" inputmode="numeric" style="width:80px"></div></section>
-<section class="card" id="bkbox"><b>Backup</b><div class="mut">Guarde uma cópia dos seus dados. Se algo for apagado, o backup traz tudo de volta.</div><div class="row" style="margin-top:8px"><button type="button" class="pri" id="exporta" style="flex:1">Exportar</button><button type="button" id="importa" style="flex:1">Importar</button></div><div class="mut" id="bkmsg" role="status" style="margin-top:6px"></div><div class="mut">Versão 19</div><input type="file" id="arquivo" accept=".json,application/json" hidden></section>
+<section class="card" id="bkbox"><b>Backup</b><div class="mut">Guarde uma cópia dos seus dados. Se algo for apagado, o backup traz tudo de volta.</div><div class="row" style="margin-top:8px"><button type="button" class="pri" id="exporta" style="flex:1">Exportar</button><button type="button" id="importa" style="flex:1">Importar</button></div><div class="mut" id="bkmsg" role="status" style="margin-top:6px"></div><div class="mut">Versão 20</div><input type="file" id="arquivo" accept=".json,application/json" hidden></section>
 <!--mais-->
 </div>
 </main>
@@ -613,7 +613,6 @@ function caixa(chave,nome,itens,cls,subs,total){const d=el('details','card bx'),
 function entradaDe(p){limpar();$('tipo').value='entrada';$('tipo').onchange();opcoes('terceiros');pessoas(p);$('pessoa').value=achaPessoa(p);campos();$('aviso').textContent='';abrir()}
 function entradasComPessoas(ent,box,qtd){
   const m=new Map();for(const i of ent){const q=pessoaDe(i);if(q){if(!m.has(q))m.set(q,[]);m.get(q).push(i)}}
-  for(const q of minhasPes())if(![...m.keys()].some(k=>norm(k)===norm(q)))m.set(q,[]);
   if(!m.size)return false;
   const resto=ent.filter(i=>!pessoaDe(i)),sal=resto.filter(i=>i.cat==='salario');
   const t=el('div','titulo');t.append(el('b','','Entradas · '+brl(somar(ent))));box.append(t);
