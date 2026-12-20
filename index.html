@@ -8,6 +8,7 @@
 <link rel="apple-touch-icon" href="icone-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
+<meta name="meumes-v" content="18">
 <meta name="apple-mobile-web-app-title" content="Meu mês">
 <meta name="theme-color" content="#f4f5f3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111512" media="(prefers-color-scheme: dark)">
@@ -128,7 +129,7 @@ input[type=checkbox]{accent-color:var(--btn)}
 *{touch-action:manipulation}
 button,label{-webkit-user-select:none;user-select:none}
 input,select,textarea{font-size:16px}
-#novav{position:fixed;left:14px;right:14px;max-width:452px;margin:auto;top:calc(8px + env(safe-area-inset-top));z-index:10;display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--inv);color:#fff;border-radius:12px;padding:8px 8px 8px 14px;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.3)}#novav button{width:auto;flex:none;background:#fff;color:#17201b;border:0;font-weight:700;padding:0 16px}
+#novav{display:flex;gap:8px;align-items:center;background:var(--inv);color:#fff;border-radius:12px;padding:6px 6px 6px 14px;font-weight:600;margin:calc(10px + env(safe-area-inset-top)) 0 0}#novav span{flex:1}#novav button{width:auto;flex:none;background:#fff;color:#17201b;border:0;font-weight:700;padding:0 14px}#novav button.fx{background:transparent;color:#fff;padding:0 10px;font-size:18px}
 </style>
 </head>
 <body>
@@ -189,7 +190,7 @@ input,select,textarea{font-size:16px}
 <div class="out" id="catmsg" role="status"></div></details>
 <section class="card"><b>Exibição</b><label class="row" style="margin-top:8px;min-height:44px"><span style="flex:1">Meu controle começa em</span><input type="month" id="desde" style="width:auto;flex:none"></label><div class="out" id="desdemsg" role="status"></div><label class="row" style="margin-top:8px;min-height:44px"><input type="checkbox" id="dias" style="width:24px;min-height:24px;flex:none">Organizar o mês por dia</label>
 <div class="row" id="inirow" hidden><label for="ini" style="flex:1">Meu mês começa no dia</label><input id="ini" type="number" min="1" max="31" inputmode="numeric" style="width:80px"></div></section>
-<section class="card" id="bkbox"><b>Backup</b><div class="mut">Guarde uma cópia dos seus dados. Se algo for apagado, o backup traz tudo de volta.</div><div class="row" style="margin-top:8px"><button type="button" class="pri" id="exporta" style="flex:1">Exportar</button><button type="button" id="importa" style="flex:1">Importar</button></div><div class="mut" id="bkmsg" role="status" style="margin-top:6px"></div><div class="mut">Versão 17</div><input type="file" id="arquivo" accept=".json,application/json" hidden></section>
+<section class="card" id="bkbox"><b>Backup</b><div class="mut">Guarde uma cópia dos seus dados. Se algo for apagado, o backup traz tudo de volta.</div><div class="row" style="margin-top:8px"><button type="button" class="pri" id="exporta" style="flex:1">Exportar</button><button type="button" id="importa" style="flex:1">Importar</button></div><div class="mut" id="bkmsg" role="status" style="margin-top:6px"></div><div class="mut">Versão 18</div><input type="file" id="arquivo" accept=".json,application/json" hidden></section>
 <!--mais-->
 </div>
 </main>
@@ -1240,11 +1241,15 @@ render();
 document.getElementById('inicio').hidden=!!Object.keys(L.lanc).length;
 window.restauraLocal=d=>{L.config=d.config||null;L.lanc=d.lanc;grava();location.reload();};
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
-// versão nova: o celular confere ao abrir e ao voltar para o app; quando chega, oferece recarregar
-if('serviceWorker'in navigator){const tinha=!!navigator.serviceWorker.controller;let avisou=false;
-  const aviso=()=>{if(avisou||!tinha)return;avisou=true;const b=document.createElement('div');b.id='novav';b.setAttribute('role','status');
-    const t=document.createElement('span');t.textContent='Versão nova disponível.';const k=document.createElement('button');k.type='button';k.textContent='Atualizar';
-    k.onclick=()=>{k.disabled=true;k.textContent='Atualizando…';location.reload()};b.append(t,k);document.body.append(b)};
+// versão nova: o celular confere ao abrir e ao voltar para o app; só avisa se a versão no site for outra
+if('serviceWorker'in navigator){const tinha=!!navigator.serviceWorker.controller,minha=(document.querySelector('meta[name="meumes-v"]')||{}).content||'';let avisou=false;
+  const aviso=async()=>{if(avisou||!tinha)return;
+    try{const t=await(await fetch('index.html',{cache:'no-store'})).text(),m=/name="meumes-v" content="([^"]+)"/.exec(t);if(!m||m[1]===minha)return}catch(x){return}
+    if(avisou)return;avisou=true;const b=document.createElement('div');b.id='novav';b.setAttribute('role','status');
+    const t=document.createElement('span');t.textContent='Versão nova disponível.';
+    const k=document.createElement('button');k.type='button';k.textContent='Atualizar';k.onclick=()=>{k.disabled=true;k.textContent='Atualizando…';location.reload()};
+    const x=document.createElement('button');x.type='button';x.className='fx';x.textContent='✕';x.setAttribute('aria-label','Fechar aviso');x.onclick=()=>b.remove();
+    b.append(t,k,x);const mn=document.querySelector('main');(mn||document.body).prepend(b);scrollTo(0,0)};
   navigator.serviceWorker.addEventListener('controllerchange',aviso);
   navigator.serviceWorker.register('sw.js').then(reg=>{const conf=()=>{reg.update().catch(()=>{})};
     document.addEventListener('visibilitychange',()=>{if(!document.hidden)conf()});setInterval(conf,30*60*1000)}).catch(()=>{})}
