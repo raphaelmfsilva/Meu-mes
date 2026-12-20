@@ -1,5 +1,5 @@
 // guarda o app no aparelho para abrir sem internet; com internet, busca a versão nova
-const V='meu-mes-94c5ff56';
+const V='meu-mes-5ef5d47f';
 const ARQ=['./','index.html','manifest.webmanifest','icone-180.png','icone-192.png','icone-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(ARQ.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('meu-mes-')&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));

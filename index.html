@@ -15,7 +15,7 @@
 :root{--bg:#f4f5f3;--card:#fff;--fg:#17201b;--mut:#5f6b64;--line:#dde2de;--in:#0f7a4a;--out:#b3362b;--inv:#2a67c4;--btn:#17201b;--onbtn:#fff;--c1:#b3362b;--c2:#c98500;--c3:#2a67c4;--c4:#0f7a4a}
 @media (prefers-color-scheme:dark){:root{--bg:#111512;--card:#1a201c;--fg:#eef2ef;--mut:#9aa79f;--line:#2c352f;--in:#52c98e;--out:#e8695d;--inv:#4d8fe0;--btn:#eef2ef;--onbtn:#111512;--c1:#d4495a;--c2:#b98d00;--c3:#4d8fe0;--c4:#2f9e6e}}
 [hidden]{display:none!important}#salvar,#novop{flex:none}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.4 system-ui,sans-serif}
-input,select,button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;min-height:44px;width:100%;min-width:0}
+input,select,button,textarea{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;min-height:44px;width:100%;min-width:0}
 button{cursor:pointer;width:auto}.pri{background:var(--btn);color:var(--onbtn);border-color:var(--btn)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px}
 .barra{height:10px;border-radius:5px;background:var(--line);margin:12px 0 4px;overflow:hidden}.barra{display:flex;gap:2px}.barra i{display:block;height:100%;width:0;background:var(--out)}.barra i.v{background:var(--inv)}.inv{color:var(--inv)}
@@ -111,7 +111,7 @@ b.sub{display:block;margin-top:14px}
 details.ap{border-top:1px solid var(--line);padding:2px 0}details.ap>summary{list-style:none;cursor:pointer;min-height:44px;padding:6px 0}details.ap>summary::-webkit-details-marker{display:none}details.ap .topo{display:flex;justify-content:space-between;gap:8px}details.ap .topo b{white-space:nowrap}details.ap .topo b.nome{white-space:normal;min-width:0;overflow-wrap:anywhere}details.ap .topo b.nome::before{content:'▸ '}details.ap[open] .topo b.nome::before{content:'▾ '}details.ap .mv{padding-left:14px}
 #cobr{position:fixed;top:0;bottom:0;left:max(0px,calc(50% - 240px));right:max(0px,calc(50% - 240px));z-index:8;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;padding:0 14px calc(24px + env(safe-area-inset-bottom))}
 .cb-lin{border-top:1px solid var(--line);padding:8px 0}.cb-lin .item{padding:0;border:0}.cb-lin .chips{margin:6px 0 0}.cb-lin .chips button{flex:1;min-height:44px;font-size:14px}.cb-lin.pg .t{text-decoration:line-through;color:var(--mut)}
-#cbtexto{width:100%;min-height:150px;font-size:16px;line-height:1.4;resize:vertical}#cbimg{width:100%;border-radius:10px;border:1px solid var(--line);margin-top:8px}
+#cbcorpo .escolha{display:flex;flex-direction:column;gap:6px;margin-top:6px}#cbcorpo .escolha button{text-align:left;padding:10px 14px}#cbcorpo .escolha[hidden]{display:none}#cbtexto{width:100%;font-family:inherit;min-height:150px;font-size:16px;line-height:1.4;resize:vertical}#cbimg{width:100%;border-radius:10px;border:1px solid var(--line);margin-top:8px}
 #lupa{min-width:44px;padding:0 10px;display:flex;align-items:center;justify-content:center}#lupa svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 #busq{position:fixed;top:0;bottom:0;left:max(0px,calc(50% - 240px));right:max(0px,calc(50% - 240px));z-index:8;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;padding:0 14px calc(24px + env(safe-area-inset-bottom))}
 .bq-topo{position:sticky;top:0;z-index:2;display:flex;gap:8px;background:var(--bg);margin:0 -14px;padding:calc(10px + env(safe-area-inset-top)) 14px 8px}.bq-topo input{flex:1;min-width:0}.bq-topo button{min-width:48px;font-size:20px}
@@ -128,6 +128,7 @@ input[type=checkbox]{accent-color:var(--btn)}
 *{touch-action:manipulation}
 button,label{-webkit-user-select:none;user-select:none}
 input,select,textarea{font-size:16px}
+#novav{position:fixed;left:14px;right:14px;max-width:452px;margin:auto;top:calc(8px + env(safe-area-inset-top));z-index:10;display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--inv);color:#fff;border-radius:12px;padding:8px 8px 8px 14px;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.3)}#novav button{width:auto;flex:none;background:#fff;color:#17201b;border:0;font-weight:700;padding:0 16px}
 </style>
 </head>
 <body>
@@ -188,7 +189,7 @@ input,select,textarea{font-size:16px}
 <div class="out" id="catmsg" role="status"></div></details>
 <section class="card"><b>Exibição</b><label class="row" style="margin-top:8px;min-height:44px"><span style="flex:1">Meu controle começa em</span><input type="month" id="desde" style="width:auto;flex:none"></label><div class="out" id="desdemsg" role="status"></div><label class="row" style="margin-top:8px;min-height:44px"><input type="checkbox" id="dias" style="width:24px;min-height:24px;flex:none">Organizar o mês por dia</label>
 <div class="row" id="inirow" hidden><label for="ini" style="flex:1">Meu mês começa no dia</label><input id="ini" type="number" min="1" max="31" inputmode="numeric" style="width:80px"></div></section>
-<section class="card" id="bkbox"><b>Backup</b><div class="mut">Guarde uma cópia dos seus dados. Se algo for apagado, o backup traz tudo de volta.</div><div class="row" style="margin-top:8px"><button type="button" class="pri" id="exporta" style="flex:1">Exportar</button><button type="button" id="importa" style="flex:1">Importar</button></div><div class="mut" id="bkmsg" role="status" style="margin-top:6px"></div><div class="mut">Versão 16</div><input type="file" id="arquivo" accept=".json,application/json" hidden></section>
+<section class="card" id="bkbox"><b>Backup</b><div class="mut">Guarde uma cópia dos seus dados. Se algo for apagado, o backup traz tudo de volta.</div><div class="row" style="margin-top:8px"><button type="button" class="pri" id="exporta" style="flex:1">Exportar</button><button type="button" id="importa" style="flex:1">Importar</button></div><div class="mut" id="bkmsg" role="status" style="margin-top:6px"></div><div class="mut">Versão 17</div><input type="file" id="arquivo" accept=".json,application/json" hidden></section>
 <!--mais-->
 </div>
 </main>
@@ -1078,18 +1079,23 @@ function cobranca(){const p=cobrando,m=$('mes').value;if(!p)return;const lista=l
   if(!lista.length){c.append(el('div','mut','Nada de '+p+' neste mês.'));return}
   c.append(el('div','big '+(falta.length?'out':'in'),falta.length?brl(somar(falta)):'Tudo recebido'),
     el('div','mut',['falta '+brl(somar(falta)),'recebido '+brl(somar(rec)),prox.length?'próximo mês '+brl(somar(prox)):''].filter(Boolean).join(' · ')));
+  if(lista.some(i=>!podeAdiar(i)))c.append(el('div','mut','Parcelas e itens de todo mês não podem ir para o próximo mês: seguem o calendário.'));
   if(falta.length){const t=el('button','','Marcar tudo como recebido');t.type='button';t.style.cssText='width:100%;margin-top:10px';t.onclick=async()=>{t.disabled=true;for(const i of falta)await gravar(comPago(i,true))};c.append(t)}
   for(const i of lista){const e=estadoCob(i,m),w=el('div','cb-lin'+(e==='rec'?' pg':'')),r=el('div','item');
     r.append(el('span','t',nomeCob(i)),el('b','in','+ '+brl(i.cent)));w.append(r);
     const ch=el('div','chips');ch.setAttribute('role','group');ch.setAttribute('aria-label','Situação de '+i.desc);
     const op=[['rec','Recebido'],['mes','Neste mês']];if(podeAdiar(i)||e==='prox')op.push(['prox','Próximo mês']);
     for(const[k,n]of op){const b=el('button','',n);b.type='button';b.setAttribute('aria-pressed',e===k);b.onclick=()=>{if(e!==k)mudaCob(i,m,k)};ch.append(b)}
-    w.append(ch);if(!podeAdiar(i)&&e!=='prox')w.append(el('div','mut','Parcelas e itens de todo mês seguem o calendário.'));c.append(w)}
+    w.append(ch);c.append(w)}
   const tx=el('textarea');tx.id='cbtexto';tx.setAttribute('aria-label','Mensagem para '+p);tx.value=editado&&antes?antes:textoCobranca(p,m,lista);tx.dataset.edit=editado?'1':'0';tx.oninput=()=>{tx.dataset.edit='1'};
   const h=el('b','','Mensagem');h.style.cssText='display:block;margin:16px 0 6px';c.append(h,tx);
-  const bs=el('div','row');bs.style.marginTop='8px';
-  const b1=el('button','','Enviar texto'),b2=el('button','','Copiar'),b3=el('button','','Imagem');for(const b of[b1,b2,b3])b.type='button';
-  b1.onclick=enviaTexto;b2.onclick=()=>copiaTexto($('cbtexto').value);b3.onclick=enviaImagem;bs.append(b1,b2,b3);c.append(bs)}
+  const sh=el('button','pri');sh.type='button';sh.id='cbshare';sh.setAttribute('aria-expanded','false');sh.style.cssText='width:100%;margin-top:8px;display:flex;align-items:center;justify-content:center;gap:8px';
+  sh.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>';sh.append('Compartilhar');
+  const op=el('div','escolha');op.hidden=true;op.setAttribute('role','group');op.setAttribute('aria-label','Como compartilhar');
+  for(const[n,d,f]of[['Mensagem de texto','WhatsApp, Mensagens…',enviaTexto],['Imagem','um resumo em figura',enviaImagem],['Copiar texto','para colar onde quiser',()=>copiaTexto($('cbtexto').value)]]){
+    const b=el('button','',n);b.type='button';b.append(el('div','mut',d));b.onclick=()=>{op.hidden=true;sh.setAttribute('aria-expanded','false');f()};op.append(b)}
+  sh.onclick=()=>{op.hidden=!op.hidden;sh.setAttribute('aria-expanded',String(!op.hidden));if(!op.hidden)op.scrollIntoView({block:'nearest'})};
+  c.append(sh,op)}
 async function copiaTexto(t){try{await navigator.clipboard.writeText(t);brinde('Texto copiado. Cole na conversa.')}catch(e){const a=$('cbtexto');a.focus();a.select();brinde('Selecione o texto e copie.')}}
 async function enviaTexto(){const t=$('cbtexto').value;
   if(window.AndroidApp&&AndroidApp.compartilhar){AndroidApp.compartilhar(t);return}
@@ -1234,7 +1240,14 @@ render();
 document.getElementById('inicio').hidden=!!Object.keys(L.lanc).length;
 window.restauraLocal=d=>{L.config=d.config||null;L.lanc=d.lanc;grava();location.reload();};
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
-if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+// versão nova: o celular confere ao abrir e ao voltar para o app; quando chega, oferece recarregar
+if('serviceWorker'in navigator){const tinha=!!navigator.serviceWorker.controller;let avisou=false;
+  const aviso=()=>{if(avisou||!tinha)return;avisou=true;const b=document.createElement('div');b.id='novav';b.setAttribute('role','status');
+    const t=document.createElement('span');t.textContent='Versão nova disponível.';const k=document.createElement('button');k.type='button';k.textContent='Atualizar';
+    k.onclick=()=>{k.disabled=true;k.textContent='Atualizando…';location.reload()};b.append(t,k);document.body.append(b)};
+  navigator.serviceWorker.addEventListener('controllerchange',aviso);
+  navigator.serviceWorker.register('sw.js').then(reg=>{const conf=()=>{reg.update().catch(()=>{})};
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden)conf()});setInterval(conf,30*60*1000)}).catch(()=>{})}
 })();
 </script>
 </body>
